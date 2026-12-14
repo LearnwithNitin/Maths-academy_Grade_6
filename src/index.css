@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-navy-950: #001c55;
+  --color-navy-900: #002b7f;
+  --color-navy-800: #083c9e;
+  --color-navy-700: #134fb8;
+  --color-navy-100: #e6eefc;
+  --color-navy-50: #f2f6fe;
+
+  --color-gold-600: #c78300;
+  --color-gold-500: #f5a800;
+  --color-gold-400: #ffb800;
+  --color-gold-100: #fff4cc;
+  --color-gold-50: #fffbeb;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+/* Subtle 24px sunlit architectural blueprint coordinate grid */
+.blueprint-surface {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(to right, rgba(0, 43, 127, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 43, 127, 0.045) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.blueprint-dots {
+  background-color: #f8fafc;
+  background-image: radial-gradient(rgba(0, 43, 127, 0.13) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  body {
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-card {
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+}
+
