@@ -336,6 +336,7 @@ const CORE_QUIZ_QUESTIONS: AssessmentQuestion[] = [
       'LCM(6, 4) = 12.',
       'Rewrite in twelfths: 5/6 = 10/12 and 1/4 = 3/12.',
       'Subtract numerators: 10/12 − 3/12 = 7/12 litre.',
+      'Watch out: subtracting tops and bottoms separately gives (5 − 1)/(6 − 4) = 4/2 = 2 litres, more than the bottle ever held, so that method cannot be right.',
     ],
     conceptSummary: 'Subtracting unlike fractions in a word problem',
     verificationRuleId: 'ch07-q08',

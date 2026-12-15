@@ -4,12 +4,33 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
+/**
+ * Full https address of the live site, used for link-preview tags (og:url, og:image).
+ * GitHub Pages: set automatically by the deploy workflow. Cloud Run: APP_URL. Otherwise set SITE_URL.
+ */
+function resolveSiteUrl(basePath: string): string {
+  const appUrl = process.env.APP_URL && process.env.APP_URL !== 'MY_APP_URL' ? process.env.APP_URL : '';
+  const raw =
+    process.env.SITE_URL ||
+    appUrl ||
+    `https://learnwithnitin.github.io${basePath === '/' ? '/' : basePath}`;
+  return raw.endsWith('/') ? raw : `${raw}/`;
+}
+
 export default defineConfig(() => {
+  const basePath = process.env.VITE_BASE_PATH || '/';
+  const siteUrl = resolveSiteUrl(basePath);
   return {
-    base: process.env.VITE_BASE_PATH || '/',
+    base: basePath,
     plugins: [
       react(),
       tailwindcss(),
+      {
+        name: 'lwn-site-url',
+        transformIndexHtml(html: string): string {
+          return html.replaceAll('%SITE_URL%', siteUrl);
+        },
+      },
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.
@@ -20,8 +41,8 @@ export default defineConfig(() => {
           if (error) {
             return;
           }
-          const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
+          const distDir = path.resolve(import.meta.dirname, 'dist');
+          const srcAssets = path.resolve(import.meta.dirname, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
@@ -31,7 +52,7 @@ export default defineConfig(() => {
     ],
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': path.resolve(import.meta.dirname, '.'),
       },
     },
     server: {

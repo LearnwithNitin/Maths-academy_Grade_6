@@ -131,7 +131,7 @@ export function ConceptLessonView({
                   `Student is studying "${activeSection.title}". Key rule: ${activeSection.keyRuleFormula}`
                 )
               }
-              className="inline-flex items-center gap-1.5 font-semibold text-navy-900 hover:text-navy-700 cursor-pointer"
+              className="ai-only inline-flex items-center gap-1.5 font-semibold text-navy-900 hover:text-navy-700 cursor-pointer"
             >
               <Sparkles className="w-3.5 h-3.5 text-gold-600" />
               <span>Ask AI Tutor About This Topic</span>
@@ -245,18 +245,29 @@ export function ConceptLessonView({
 
         {/* Action Footer: Mark Complete & Next Section */}
         <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
-          <button
-            type="button"
-            onClick={() => onToggleSectionComplete(activeSection.id)}
-            className={`inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-lg transition-colors cursor-pointer ${
-              isCompleted
-                ? 'bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100'
-                : 'bg-navy-900 text-white hover:bg-navy-800'
-            }`}
-          >
-            <CheckCircle2 className="w-4 h-4" />
-            <span>{isCompleted ? 'Completed Topic' : 'Mark Topic Complete'}</span>
-          </button>
+          <div className="flex flex-col gap-1.5">
+            <button
+              type="button"
+              // A topic only counts towards mastery once the Quick Check has been attempted
+              disabled={!isCompleted && !quickCheckRevealed}
+              onClick={() => onToggleSectionComplete(activeSection.id)}
+              className={`inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] text-sm font-semibold rounded-lg transition-colors ${
+                isCompleted
+                  ? 'bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 cursor-pointer'
+                  : quickCheckRevealed
+                    ? 'bg-navy-900 text-white hover:bg-navy-800 cursor-pointer'
+                    : 'bg-slate-200 text-slate-500 cursor-not-allowed'
+              }`}
+            >
+              <CheckCircle2 className="w-4 h-4" />
+              <span>{isCompleted ? 'Completed Topic' : 'Mark Topic Complete'}</span>
+            </button>
+            {!isCompleted && !quickCheckRevealed && (
+              <p className="text-xs text-slate-500">
+                Try the Quick Check above, then check your answer to unlock this.
+              </p>
+            )}
+          </div>
 
           <div className="flex items-center gap-2">
             {activeIndex > 0 && (

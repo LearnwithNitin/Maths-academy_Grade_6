@@ -36,7 +36,7 @@ export function QuestionDiagram({ diagram }: QuestionDiagramProps) {
             return (
               <g key={n}>
                 {dots.map((d, i) => (
-                  <circle key={i} cx={d.x} cy={d.y} r="4.2" fill="#002B7F" />
+                  <circle key={i} cx={d.x} cy={d.y} r="4.2" fill="#0b2a86" />
                 ))}
                 <text
                   x={cx}
@@ -70,7 +70,7 @@ export function QuestionDiagram({ diagram }: QuestionDiagramProps) {
                 <polygon
                   points={polygonPoints(sides, cx, 44, 28)}
                   fill="rgba(15,41,74,0.08)"
-                  stroke="#002B7F"
+                  stroke="#0b2a86"
                   strokeWidth="2"
                 />
                 <text
@@ -115,7 +115,7 @@ export function QuestionDiagram({ diagram }: QuestionDiagramProps) {
                     key={`u-${stage}-${r}-${c}`}
                     points={`${xl + unit / 2},${yT} ${xl + unit},${yB} ${xl},${yB}`}
                     fill="rgba(234,179,8,0.25)"
-                    stroke="#002B7F"
+                    stroke="#0b2a86"
                     strokeWidth="1.5"
                   />
                 );
@@ -127,7 +127,7 @@ export function QuestionDiagram({ diagram }: QuestionDiagramProps) {
                     key={`d-${stage}-${r}-${c}`}
                     points={`${xl},${yT} ${xl + unit},${yT} ${xl + unit / 2},${yB}`}
                     fill="rgba(15,41,74,0.08)"
-                    stroke="#002B7F"
+                    stroke="#0b2a86"
                     strokeWidth="1.5"
                   />
                 );
@@ -175,12 +175,12 @@ export function QuestionDiagram({ diagram }: QuestionDiagramProps) {
           <path
             d={`M ${cx + arcR} ${cy} A ${arcR} ${arcR} 0 ${largeArc} 0 ${ax.toFixed(1)} ${ay.toFixed(1)}`}
             fill="none"
-            stroke="#FFB800"
+            stroke="#fbb90b"
             strokeWidth="3"
           />
-          <line x1={cx} y1={cy} x2={cx + len} y2={cy} stroke="#002B7F" strokeWidth="3" strokeLinecap="round" />
-          <line x1={cx} y1={cy} x2={x2.toFixed(1)} y2={y2.toFixed(1)} stroke="#083C9E" strokeWidth="3" strokeLinecap="round" />
-          <circle cx={cx} cy={cy} r="4.5" fill="#FFB800" stroke="#002B7F" strokeWidth="1.5" />
+          <line x1={cx} y1={cy} x2={cx + len} y2={cy} stroke="#0b2a86" strokeWidth="3" strokeLinecap="round" />
+          <line x1={cx} y1={cy} x2={x2.toFixed(1)} y2={y2.toFixed(1)} stroke="#15379a" strokeWidth="3" strokeLinecap="round" />
+          <circle cx={cx} cy={cy} r="4.5" fill="#fbb90b" stroke="#0b2a86" strokeWidth="1.5" />
           {diagram.label && (
             <text
               x={cx + 46}
@@ -207,14 +207,14 @@ export function QuestionDiagram({ diagram }: QuestionDiagramProps) {
           role="img"
           aria-label={`Bar chart titled ${diagram.title}`}
         >
-          <line x1="40" y1="20" x2="40" y2={baseY} stroke="#002B7F" strokeWidth="1.5" />
-          <line x1="40" y1={baseY} x2="360" y2={baseY} stroke="#002B7F" strokeWidth="1.5" />
+          <line x1="40" y1="20" x2="40" y2={baseY} stroke="#0b2a86" strokeWidth="1.5" />
+          <line x1="40" y1={baseY} x2="360" y2={baseY} stroke="#0b2a86" strokeWidth="1.5" />
           {[0, 0.5, 1].map((ratio) => {
             const val = Math.round(diagram.maxValue * ratio);
             const y = baseY - ratio * chartH;
             return (
               <g key={ratio}>
-                <line x1="36" y1={y} x2="360" y2={y} stroke="rgba(0,43,127,0.12)" strokeDasharray="3 3" />
+                <line x1="36" y1={y} x2="360" y2={y} stroke="rgba(11,42,134,0.12)" strokeDasharray="3 3" />
                 <text x="32" y={y + 4} textAnchor="end" className="fill-slate-500 font-mono text-[10px]">
                   {val}
                 </text>
@@ -235,7 +235,7 @@ export function QuestionDiagram({ diagram }: QuestionDiagramProps) {
                   width={barW}
                   height={h}
                   rx="4"
-                  fill={idx % 2 === 0 ? '#002B7F' : '#FFB800'}
+                  fill={idx % 2 === 0 ? '#0b2a86' : '#fbb90b'}
                 />
                 <text
                   x={x + barW / 2}
@@ -302,8 +302,8 @@ export function QuestionDiagram({ diagram }: QuestionDiagramProps) {
             y={oy}
             width={wPx}
             height={hPx}
-            fill="rgba(0,43,127,0.06)"
-            stroke="#002B7F"
+            fill="rgba(11,42,134,0.06)"
+            stroke="#0b2a86"
             strokeWidth="2.5"
           />
           {Array.from({ length: diagram.width - 1 }, (_, i) => (
@@ -313,7 +313,7 @@ export function QuestionDiagram({ diagram }: QuestionDiagramProps) {
               y1={oy}
               x2={ox + (i + 1) * cell}
               y2={oy + hPx}
-              stroke="rgba(0,43,127,0.22)"
+              stroke="rgba(11,42,134,0.22)"
               strokeWidth="1"
             />
           ))}
@@ -324,7 +324,7 @@ export function QuestionDiagram({ diagram }: QuestionDiagramProps) {
               y1={oy + (i + 1) * cell}
               x2={ox + wPx}
               y2={oy + (i + 1) * cell}
-              stroke="rgba(0,43,127,0.22)"
+              stroke="rgba(11,42,134,0.22)"
               strokeWidth="1"
             />
           ))}
@@ -332,8 +332,8 @@ export function QuestionDiagram({ diagram }: QuestionDiagramProps) {
             <>
               <polygon
                 points={`${ox},${oy + hPx} ${ox + wPx},${oy + hPx} ${ox + wPx},${oy}`}
-                fill="rgba(255,184,0,0.28)"
-                stroke="#002B7F"
+                fill="rgba(251,185,11,0.28)"
+                stroke="#0b2a86"
                 strokeWidth="2"
               />
               <line
@@ -341,7 +341,7 @@ export function QuestionDiagram({ diagram }: QuestionDiagramProps) {
                 y1={oy + hPx}
                 x2={ox + wPx}
                 y2={oy}
-                stroke="#C78300"
+                stroke="#7a5600"
                 strokeWidth="2.5"
                 strokeDasharray="5 4"
               />
@@ -390,8 +390,8 @@ export function QuestionDiagram({ diagram }: QuestionDiagramProps) {
               y={oy}
               width={partW}
               height={barH}
-              fill={i < diagram.numerator ? '#FFB800' : '#FFFFFF'}
-              stroke="#002B7F"
+              fill={i < diagram.numerator ? '#fbb90b' : '#FFFFFF'}
+              stroke="#0b2a86"
               strokeWidth="2"
             />
           ))}
@@ -423,7 +423,7 @@ export function QuestionDiagram({ diagram }: QuestionDiagramProps) {
           role="img"
           aria-label={`Integer number line from ${diagram.min} to ${diagram.max}`}
         >
-          <line x1={leftX - 10} y1={cy} x2={rightX + 10} y2={cy} stroke="#002B7F" strokeWidth="2.5" />
+          <line x1={leftX - 10} y1={cy} x2={rightX + 10} y2={cy} stroke="#0b2a86" strokeWidth="2.5" />
           {Array.from({ length: span + 1 }, (_, i) => {
             const val = diagram.min + i;
             const x = leftX + i * stepX;
@@ -436,11 +436,11 @@ export function QuestionDiagram({ diagram }: QuestionDiagramProps) {
                   y1={cy - (isZero ? 10 : 6)}
                   x2={x}
                   y2={cy + (isZero ? 10 : 6)}
-                  stroke={isZero ? '#C78300' : '#002B7F'}
+                  stroke={isZero ? '#7a5600' : '#0b2a86'}
                   strokeWidth={isZero ? 2.5 : 1.5}
                 />
                 {isHighlighted && (
-                  <circle cx={x} cy={cy} r="6.5" fill="#FFB800" stroke="#002B7F" strokeWidth="2" />
+                  <circle cx={x} cy={cy} r="6.5" fill="#fbb90b" stroke="#0b2a86" strokeWidth="2" />
                 )}
                 <text
                   x={x}
@@ -476,15 +476,15 @@ export function QuestionDiagram({ diagram }: QuestionDiagramProps) {
           const yB = yT + size;
           return (
             <g key={cnt}>
-              <line x1={offsetX} y1={yT} x2={offsetX} y2={yB} stroke="#002B7F" strokeWidth="3.5" strokeLinecap="round" />
+              <line x1={offsetX} y1={yT} x2={offsetX} y2={yB} stroke="#0b2a86" strokeWidth="3.5" strokeLinecap="round" />
               {Array.from({ length: cnt }, (_, s) => {
                 const x0 = offsetX + s * size;
                 const x1 = x0 + size;
                 return (
                   <g key={s}>
-                    <line x1={x0} y1={yT} x2={x1} y2={yT} stroke="#083C9E" strokeWidth="3.5" strokeLinecap="round" />
-                    <line x1={x0} y1={yB} x2={x1} y2={yB} stroke="#083C9E" strokeWidth="3.5" strokeLinecap="round" />
-                    <line x1={x1} y1={yT} x2={x1} y2={yB} stroke="#FFB800" strokeWidth="3.5" strokeLinecap="round" />
+                    <line x1={x0} y1={yT} x2={x1} y2={yT} stroke="#15379a" strokeWidth="3.5" strokeLinecap="round" />
+                    <line x1={x0} y1={yB} x2={x1} y2={yB} stroke="#15379a" strokeWidth="3.5" strokeLinecap="round" />
+                    <line x1={x1} y1={yT} x2={x1} y2={yB} stroke="#fbb90b" strokeWidth="3.5" strokeLinecap="round" />
                   </g>
                 );
               })}

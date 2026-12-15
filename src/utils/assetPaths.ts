@@ -1,4 +1,8 @@
 const BASE = import.meta.env.BASE_URL;
 
-export const BRAND_LOGO_URL = `${BASE}assets/aistudio/Facebook_profile_logo_4ac96910.png`;
+/** Official LearnwithNitin round logo (brand kit). */
+export const BRAND_LOGO_URL = `${BASE}brand/logo-240.webp`;
+/** Facebook QR code (brand kit) — opens https://www.facebook.com/LearnwithNJ/ */
+export const FACEBOOK_QR_URL = `${BASE}brand/facebook-qr.svg`;
+export const FACEBOOK_PAGE_URL = 'https://www.facebook.com/LearnwithNJ/';
 export const HERO_ILLUSTRATION_URL = `${BASE}src/assets/images/hero_classroom_geometry_1797247972773.jpg`;

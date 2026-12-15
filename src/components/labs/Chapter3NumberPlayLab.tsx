@@ -149,7 +149,7 @@ export function Chapter3NumberPlayLab({
                   : `Student is tracing the Collatz sequence starting from ${collatzStart}.`;
             onAskTutorWithContext('Chapter 3 Number Play Lab', ctx);
           }}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy-900 hover:text-navy-700 cursor-pointer self-start sm:self-auto"
+          className="ai-only inline-flex items-center gap-1.5 text-xs font-semibold text-navy-900 hover:text-navy-700 cursor-pointer self-start sm:self-auto"
         >
           <Sparkles className="w-3.5 h-3.5 text-gold-600" />
           <span>Ask AI Tutor About This Visual</span>

@@ -11,6 +11,7 @@ import {
 import type { AssessmentQuestion, LessonSection, QuestionDifficulty } from '../curriculum/types';
 import type { QuizAttemptRecord } from '../storage/progressStorage';
 import { QuestionDiagram } from './QuestionDiagram';
+import { CertificateBox } from './CertificateBox';
 
 interface AssessmentPlayerProps {
   chapterId: string;
@@ -21,6 +22,32 @@ interface AssessmentPlayerProps {
   sections: LessonSection[];
   onAttemptCompleted: (attempt: QuizAttemptRecord) => void;
   onAskTutorWithContext: (sectionTitle: string, promptContext: string) => void;
+}
+
+/**
+ * Returns a copy of each multiple-choice question with its options in a fresh random order,
+ * remapping correctOptionIndex so the right answer is no longer always in the same slot.
+ */
+function shuffleQuestionOptions(list: AssessmentQuestion[]): AssessmentQuestion[] {
+  return list.map((q) => {
+    if (q.format !== 'mcq' || !q.options || q.correctOptionIndex === undefined) return q;
+    const order = q.options.map((_, i) => i);
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    return {
+      ...q,
+      options: order.map((i) => q.options![i]),
+      correctOptionIndex: order.indexOf(q.correctOptionIndex),
+    };
+  });
+}
+
+/** Accepts typographic minus signs (−, –, —) that some phone keyboards insert. */
+export function parseStudentNumber(raw: string): number {
+  const cleaned = raw.trim().replace(/,/g, '').replace(/[\u2212\u2013\u2014]/g, '-').replace(/\s+/g, '');
+  return cleaned.length === 0 ? NaN : Number(cleaned);
 }
 
 interface CheckedAnswerState {
@@ -39,7 +66,9 @@ export function AssessmentPlayer({
   onAskTutorWithContext,
 }: AssessmentPlayerProps) {
   const [quizMode, setQuizMode] = useState<'core-quiz' | 'ai-practice'>('core-quiz');
-  const [questions, setQuestions] = useState<AssessmentQuestion[]>(coreQuestions);
+  const [questions, setQuestions] = useState<AssessmentQuestion[]>(() =>
+    shuffleQuestionOptions(coreQuestions)
+  );
   const [currentIdx, setCurrentIdx] = useState<number>(0);
 
   // Per-question draft inputs
@@ -69,7 +98,7 @@ export function AssessmentPlayer({
     nextQuestions: AssessmentQuestion[],
     nextMode: 'core-quiz' | 'ai-practice'
   ) => {
-    setQuestions(nextQuestions);
+    setQuestions(shuffleQuestionOptions(nextQuestions));
     setQuizMode(nextMode);
     setCurrentIdx(0);
     setSelectedOptions({});
@@ -97,9 +126,9 @@ export function AssessmentPlayer({
         },
       }));
     } else {
-      const raw = (numericInputs[currentQ.id] ?? '').trim().replace(/,/g, '');
+      const raw = (numericInputs[currentQ.id] ?? '').trim();
       if (!raw) return;
-      const parsed = Number(raw);
+      const parsed = parseStudentNumber(raw);
       const isCorrect =
         Number.isFinite(parsed) &&
         currentQ.verifiedNumericAnswer !== undefined &&
@@ -148,6 +177,8 @@ export function AssessmentPlayer({
             : chapterTitle,
           hintLevel: curatedHintsShown[currentQ.id] ? 2 : 1,
           studentAttempt,
+          // Lets the hint coach make sure its nudge points towards the verified answer (never revealed)
+          verifiedAnswer: currentQ.verifiedAnswerDisplay,
         }),
       });
 
@@ -358,6 +389,16 @@ export function AssessmentPlayer({
               </p>
             </div>
           </div>
+
+          {/* Standard LearnwithNitin certificate for finishing the chapter quiz */}
+          {quizMode === 'core-quiz' && (
+            <CertificateBox
+              quiz="Grade 6 Maths Chapter Quiz"
+              detail={chapterTitle}
+              score={correctCount}
+              total={total}
+            />
+          )}
 
           {/* Section Breakdown */}
           <div className="space-y-2">

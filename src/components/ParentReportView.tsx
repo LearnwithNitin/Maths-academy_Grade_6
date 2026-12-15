@@ -45,7 +45,7 @@ export function ParentReportView({ analytics }: ParentReportViewProps) {
     if (analytics.focusStrand && analytics.focusStrand.averageMastery < 60) {
       return `Encourage steady practice in the ${analytics.focusStrand.strand} strand (currently ${analytics.focusStrand.averageMastery}%). Using the Interactive Maths Lab before taking the chapter quiz builds visual intuition.`;
     }
-    return 'Strong balanced progress across NCERT Grade 6 strands! Encourage regular mixed review quizzes and asking the Socratic AI Tutor "why" questions to deepen conceptual reasoning.';
+    return 'Strong balanced progress across NCERT Grade 6 strands! Encourage regular mixed review quizzes and asking "why does this work?" to deepen conceptual reasoning.';
   })();
 
   return (
@@ -130,12 +130,12 @@ export function ParentReportView({ analytics }: ParentReportViewProps) {
           <div className="flex items-center gap-3.5">
             <img
               src={BRAND_LOGO_URL}
-              alt="Learn with Nitin crest"
+              alt="LearnwithNitin crest"
               className="w-12 h-12 rounded-full object-cover bg-white ring-1 ring-slate-200 shrink-0"
             />
             <div>
               <p className="font-display text-lg font-bold text-navy-900">
-                Learn with Nitin Maths Academy
+                Maths Academy by LearnwithNitin
               </p>
               <p className="text-xs text-slate-600">
                 Official Grade 6 Learning Progress Report · NCERT Ganita Prakash

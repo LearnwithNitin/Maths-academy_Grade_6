@@ -351,7 +351,7 @@ export function ProgressView({
                             y1={y}
                             x2="440"
                             y2={y}
-                            stroke={isTarget ? '#FFB800' : 'rgba(0,43,127,0.12)'}
+                            stroke={isTarget ? '#fbb90b' : 'rgba(11,42,134,0.12)'}
                             strokeWidth={isTarget ? 1.8 : 1}
                             strokeDasharray={isTarget ? '5 4' : '3 3'}
                           />
@@ -384,7 +384,7 @@ export function ProgressView({
                           <polyline
                             points={polyStr}
                             fill="none"
-                            stroke="#002B7F"
+                            stroke="#0b2a86"
                             strokeWidth="2.5"
                             strokeLinejoin="round"
                             strokeLinecap="round"
@@ -395,8 +395,8 @@ export function ProgressView({
                                 cx={p.x}
                                 cy={p.y}
                                 r="5"
-                                fill={p.pt.scorePercent >= 85 ? '#10B981' : '#FFB800'}
-                                stroke="#002B7F"
+                                fill={p.pt.scorePercent >= 85 ? '#1b7f47' : '#fbb90b'}
+                                stroke="#0b2a86"
                                 strokeWidth="1.8"
                               />
                               <text
@@ -603,9 +603,10 @@ export function ProgressView({
                   Child Privacy First · Zero Personal Information Collected
                 </p>
                 <p>
-                  All Phase 3 analytics, adaptive recommendations, and printable parent reports run
-                  100% locally in your browser—no sign-in, email, or child personal data is stored
-                  or sent to any server.
+                  Progress, recommendations, and printable parent reports stay 100% in this
+                  browser: no sign-in, email, or child personal data is stored or sent to any
+                  server. The only exception is the optional AI Tutor (when available): questions
+                  typed into it are sent to Google's Gemini AI to write the replies.
                 </p>
               </div>
             </div>

@@ -148,7 +148,7 @@ export function Chapter9SymmetryLab({
                   : `Testing rotational symmetry of ${shape.name} at ${rotationDeg}° (order ${shape.rotationalOrder}).`
             )
           }
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy-900 hover:underline cursor-pointer"
+          className="ai-only inline-flex items-center gap-1.5 text-xs font-semibold text-navy-900 hover:underline cursor-pointer"
         >
           <Sparkles className="w-3.5 h-3.5 text-gold-600" />
           <span>Ask AI Tutor About This Lab</span>
@@ -162,8 +162,8 @@ export function Chapter9SymmetryLab({
             <svg viewBox="0 0 320 250" className="w-full max-w-[320px] h-auto">
               <polygon
                 points={shape.points}
-                fill="rgba(0,43,127,0.10)"
-                stroke="#002B7F"
+                fill="rgba(11,42,134,0.10)"
+                stroke="#0b2a86"
                 strokeWidth="2.8"
               />
               {showAxes &&
@@ -179,13 +179,13 @@ export function Chapter9SymmetryLab({
                       y1={(cy - len * Math.sin(rad)).toFixed(1)}
                       x2={(cx + len * Math.cos(rad)).toFixed(1)}
                       y2={(cy + len * Math.sin(rad)).toFixed(1)}
-                      stroke="#FFB800"
+                      stroke="#fbb90b"
                       strokeWidth="2.2"
                       strokeDasharray="6 4"
                     />
                   );
                 })}
-              <circle cx="160" cy="125" r="3.5" fill="#002B7F" />
+              <circle cx="160" cy="125" r="3.5" fill="#0b2a86" />
             </svg>
           </div>
 
@@ -320,14 +320,14 @@ export function Chapter9SymmetryLab({
               <g transform={`rotate(${rotationDeg} 160 125)`}>
                 <polygon
                   points={shape.points}
-                  fill={isMatchAngle ? 'rgba(255,184,0,0.32)' : 'rgba(0,43,127,0.12)'}
-                  stroke="#002B7F"
+                  fill={isMatchAngle ? 'rgba(251,185,11,0.32)' : 'rgba(11,42,134,0.12)'}
+                  stroke="#0b2a86"
                   strokeWidth="2.8"
                 />
                 {/* Orientation tracking dot */}
-                <circle cx="160" cy="68" r="5" fill="#FFB800" stroke="#002B7F" strokeWidth="1.5" />
+                <circle cx="160" cy="68" r="5" fill="#fbb90b" stroke="#0b2a86" strokeWidth="1.5" />
               </g>
-              <circle cx="160" cy="125" r="4" fill="#002B7F" />
+              <circle cx="160" cy="125" r="4" fill="#0b2a86" />
             </svg>
           </div>
 

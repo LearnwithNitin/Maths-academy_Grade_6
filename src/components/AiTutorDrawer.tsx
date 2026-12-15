@@ -218,7 +218,7 @@ export function AiTutorDrawer({ open, onClose, context, aiAvailable }: AiTutorDr
           <div className="flex items-center gap-3 min-w-0">
             <img
               src={BRAND_LOGO_URL}
-              alt="Learn with Nitin emblem"
+              alt="LearnwithNitin emblem"
               className="w-9 h-9 rounded-full object-cover bg-white ring-1 ring-white/25 shrink-0"
             />
             <div className="min-w-0">
@@ -280,7 +280,7 @@ export function AiTutorDrawer({ open, onClose, context, aiAvailable }: AiTutorDr
                 <p className="font-display text-sm font-bold">Static Self-Study Mode Active</p>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed">
-                This copy of Learn with Nitin Maths Academy is running without a live AI server
+                This copy of the Maths Academy is running without a live AI server
                 (for example, on a shared static link). All Concept Lessons, Interactive Maths
                 Labs, Verified Hints, and Verified Quizzes work completely in your browser!
               </p>
@@ -382,6 +382,13 @@ export function AiTutorDrawer({ open, onClose, context, aiAvailable }: AiTutorDr
             )}
           </button>
         </form>
+        {aiAvailable && (
+          <p className="px-4 pb-3 -mt-1 bg-white text-[11px] leading-snug text-slate-500">
+            Your questions are sent to Google's Gemini AI to write the replies. Please don't type
+            your name, school or other personal details. AI can make mistakes; check with your
+            teacher if something looks wrong.
+          </p>
+        )}
       </div>
     </div>
   );

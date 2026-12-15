@@ -110,7 +110,7 @@ export function Chapter2AnglesLab({
                   : `Student is practising estimating angles without a protractor.`;
             onAskTutorWithContext('Chapter 2 Interactive Angles Lab', ctx);
           }}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy-900 hover:text-navy-700 cursor-pointer self-start sm:self-auto"
+          className="ai-only inline-flex items-center gap-1.5 text-xs font-semibold text-navy-900 hover:text-navy-700 cursor-pointer self-start sm:self-auto"
         >
           <Sparkles className="w-3.5 h-3.5 text-gold-600" />
           <span>Ask AI Tutor About This Visual</span>
@@ -163,7 +163,7 @@ export function Chapter2AnglesLab({
                         y1={cy + r1 * Math.sin(rAngle)}
                         x2={cx + r2 * Math.cos(rAngle)}
                         y2={cy + r2 * Math.sin(rAngle)}
-                        stroke={isMajor ? '#002B7F' : '#94A3B8'}
+                        stroke={isMajor ? '#0b2a86' : '#94A3B8'}
                         strokeWidth={isMajor ? 1.8 : 1}
                       />
                       {deg % 90 === 0 && (
@@ -185,7 +185,7 @@ export function Chapter2AnglesLab({
                   <path
                     d={`M ${cx} ${cy} L ${cx + arcR} ${cy} A ${arcR} ${arcR} 0 ${degrees > 180 ? 1 : 0} 0 ${ax.toFixed(1)} ${ay.toFixed(1)} Z`}
                     fill="rgba(255, 184, 0, 0.28)"
-                    stroke="#FFB800"
+                    stroke="#fbb90b"
                     strokeWidth="2.5"
                   />
                 )}
@@ -195,7 +195,7 @@ export function Chapter2AnglesLab({
                     cy={cy}
                     r={arcR}
                     fill="rgba(255, 184, 0, 0.28)"
-                    stroke="#FFB800"
+                    stroke="#fbb90b"
                     strokeWidth="2.5"
                   />
                 )}
@@ -208,7 +208,7 @@ export function Chapter2AnglesLab({
                     width={18}
                     height={18}
                     fill="none"
-                    stroke="#002B7F"
+                    stroke="#0b2a86"
                     strokeWidth="2"
                   />
                 )}
@@ -219,7 +219,7 @@ export function Chapter2AnglesLab({
                   y1={cy}
                   x2={cx + rayLen}
                   y2={cy}
-                  stroke="#002B7F"
+                  stroke="#0b2a86"
                   strokeWidth="3.5"
                   strokeLinecap="round"
                 />
@@ -229,12 +229,12 @@ export function Chapter2AnglesLab({
                   y1={cy}
                   x2={x2}
                   y2={y2}
-                  stroke="#083C9E"
+                  stroke="#15379a"
                   strokeWidth="3.5"
                   strokeLinecap="round"
                 />
                 {/* Vertex */}
-                <circle cx={cx} cy={cy} r="5.5" fill="#FFB800" stroke="#002B7F" strokeWidth="2" />
+                <circle cx={cx} cy={cy} r="5.5" fill="#fbb90b" stroke="#0b2a86" strokeWidth="2" />
               </svg>
             </div>
 
@@ -335,7 +335,7 @@ export function Chapter2AnglesLab({
                 role="img"
                 aria-label={`Analog clock showing ${clockHour}:00 with an angle of ${smallerClockAngle} degrees`}
               >
-                <circle cx="140" cy="140" r="112" fill="#FFFFFF" stroke="#002B7F" strokeWidth="3" />
+                <circle cx="140" cy="140" r="112" fill="#FFFFFF" stroke="#0b2a86" strokeWidth="3" />
                 {Array.from({ length: 12 }, (_, idx) => {
                   const num = idx + 1;
                   const a = ((num * 30 - 90) * Math.PI) / 180;
@@ -354,7 +354,7 @@ export function Chapter2AnglesLab({
                   );
                 })}
                 {/* Minute hand pointing to 12 */}
-                <line x1="140" y1="140" x2="140" y2="54" stroke="#002B7F" strokeWidth="4" strokeLinecap="round" />
+                <line x1="140" y1="140" x2="140" y2="54" stroke="#0b2a86" strokeWidth="4" strokeLinecap="round" />
                 {/* Hour hand */}
                 {(() => {
                   const ha = (((clockHour % 12) * 30 - 90) * Math.PI) / 180;
@@ -364,13 +364,13 @@ export function Chapter2AnglesLab({
                       y1="140"
                       x2={140 + 64 * Math.cos(ha)}
                       y2={140 + 64 * Math.sin(ha)}
-                      stroke="#FFB800"
+                      stroke="#fbb90b"
                       strokeWidth="5.5"
                       strokeLinecap="round"
                     />
                   );
                 })()}
-                <circle cx="140" cy="140" r="6" fill="#002B7F" />
+                <circle cx="140" cy="140" r="6" fill="#0b2a86" />
               </svg>
             </div>
 
@@ -433,20 +433,20 @@ export function Chapter2AnglesLab({
                 <path
                   d={`M 210 150 A 40 40 0 0 0 ${(170 + 40 * Math.cos(-targetRad)).toFixed(1)} ${(150 + 40 * Math.sin(-targetRad)).toFixed(1)}`}
                   fill="none"
-                  stroke="#FFB800"
+                  stroke="#fbb90b"
                   strokeWidth="3.5"
                 />
-                <line x1="170" y1="150" x2="275" y2="150" stroke="#002B7F" strokeWidth="3.5" strokeLinecap="round" />
+                <line x1="170" y1="150" x2="275" y2="150" stroke="#0b2a86" strokeWidth="3.5" strokeLinecap="round" />
                 <line
                   x1="170"
                   y1="150"
                   x2={170 + 105 * Math.cos(-targetRad)}
                   y2={150 + 105 * Math.sin(-targetRad)}
-                  stroke="#083C9E"
+                  stroke="#15379a"
                   strokeWidth="3.5"
                   strokeLinecap="round"
                 />
-                <circle cx="170" cy="150" r="5" fill="#FFB800" stroke="#002B7F" strokeWidth="1.5" />
+                <circle cx="170" cy="150" r="5" fill="#fbb90b" stroke="#0b2a86" strokeWidth="1.5" />
               </svg>
             </div>
           </div>

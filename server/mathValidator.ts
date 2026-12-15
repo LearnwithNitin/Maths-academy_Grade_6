@@ -1,5 +1,5 @@
 import { Type, ThinkingLevel } from '@google/genai';
-import { getConfiguredGeminiModel, getGeminiClient, recordUsageTokens } from './aiConfig.ts';
+import { getConfiguredVerifierModel, getGeminiClient, recordUsageTokens } from './aiConfig.ts';
 
 export interface CandidateAiQuestion {
   sectionId: string;
@@ -178,7 +178,9 @@ export async function verifyQuestionIndependently(
   }
 
   const ai = getGeminiClient();
-  const model = getConfiguredGeminiModel();
+  // A different (ideally stronger) model can be set via GEMINI_VERIFIER_MODEL so the
+  // blind re-solve is a genuine second opinion, not the generator checking itself.
+  const model = getConfiguredVerifierModel();
 
   const blindPrompt = [
     'Independently solve this Grade 6 NCERT Mathematics multiple-choice question.',
@@ -253,7 +255,8 @@ export async function verifyQuestionIndependently(
 }
 
 export async function validateCandidateQuestions(
-  candidates: CandidateAiQuestion[]
+  candidates: CandidateAiQuestion[],
+  chapterId = 'ch-01'
 ): Promise<{ verified: ValidatedAiQuestion[]; rejectedCount: number; rejectionReasons: string[] }> {
   const verified: ValidatedAiQuestion[] = [];
   const rejectionReasons: string[] = [];
@@ -270,7 +273,7 @@ export async function validateCandidateQuestions(
     if (outcome.verified) {
       verified.push({
         ...candidate,
-        id: `ai-ch01-${Date.now()}-${idx}`,
+        id: `ai-${chapterId}-${Date.now()}-${idx}`,
         origin: 'ai-verified',
         verifiedAt: new Date().toISOString(),
       });

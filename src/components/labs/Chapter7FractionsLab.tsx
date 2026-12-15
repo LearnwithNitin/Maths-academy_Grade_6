@@ -107,7 +107,7 @@ export function Chapter7FractionsLab({
                   : `Solving ${opA.n}/${opA.d} ${op} ${opB.n}/${opB.d} using common denominator ${commonDen}.`
             )
           }
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy-900 hover:underline cursor-pointer"
+          className="ai-only inline-flex items-center gap-1.5 text-xs font-semibold text-navy-900 hover:underline cursor-pointer"
         >
           <Sparkles className="w-3.5 h-3.5 text-gold-600" />
           <span>Ask AI Tutor About This Lab</span>
@@ -119,8 +119,8 @@ export function Chapter7FractionsLab({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <div className="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-6 blueprint-surface space-y-6">
             {[
-              { label: 'Fraction A', n: numA, d: denA, fill: '#002B7F' },
-              { label: 'Fraction B', n: numB, d: denB, fill: '#FFB800' },
+              { label: 'Fraction A', n: numA, d: denA, fill: '#0b2a86' },
+              { label: 'Fraction B', n: numB, d: denB, fill: '#fbb90b' },
             ].map((bar) => (
               <div key={bar.label} className="space-y-2">
                 <div className="flex items-center justify-between text-xs font-mono font-semibold text-navy-900">
@@ -142,7 +142,7 @@ export function Chapter7FractionsLab({
                         width={partW}
                         height={40}
                         fill={i < bar.n ? bar.fill : '#FFFFFF'}
-                        stroke="#002B7F"
+                        stroke="#0b2a86"
                         strokeWidth="1.8"
                       />
                     );
@@ -269,7 +269,7 @@ export function Chapter7FractionsLab({
 
           <div className="blueprint-dots border border-slate-200 rounded-xl p-5 overflow-x-auto">
             <svg viewBox="0 0 600 100" className="w-full min-w-[460px] h-auto">
-              <line x1="30" y1="54" x2="570" y2="54" stroke="#002B7F" strokeWidth="2.5" />
+              <line x1="30" y1="54" x2="570" y2="54" stroke="#0b2a86" strokeWidth="2.5" />
               {Array.from({ length: maxNlNum + 1 }, (_, step) => {
                 const x = 30 + (step / maxNlNum) * 540;
                 const isWhole = step % nlDen === 0;
@@ -281,7 +281,7 @@ export function Chapter7FractionsLab({
                       y1={isWhole ? 40 : 47}
                       x2={x}
                       y2={isWhole ? 68 : 61}
-                      stroke={isWhole ? '#002B7F' : '#64748B'}
+                      stroke={isWhole ? '#0b2a86' : '#64748B'}
                       strokeWidth={isWhole ? 2.5 : 1.5}
                     />
                     {isWhole && (
@@ -296,7 +296,7 @@ export function Chapter7FractionsLab({
                     )}
                     {isSelected && (
                       <g>
-                        <circle cx={x} cy={54} r="7" fill="#FFB800" stroke="#002B7F" strokeWidth="2.5" />
+                        <circle cx={x} cy={54} r="7" fill="#fbb90b" stroke="#0b2a86" strokeWidth="2.5" />
                         <text
                           x={x}
                           y={26}

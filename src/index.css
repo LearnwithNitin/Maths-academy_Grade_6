@@ -1,32 +1,112 @@
 @import "tailwindcss";
 
+/* LearnwithNitin brand fonts, self-hosted so the app works offline (SIL Open Font License) */
+@font-face {
+  font-family: "Baloo 2";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./fonts/baloo-2-latin-700-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Baloo 2";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("./fonts/baloo-2-latin-800-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Nunito";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/nunito-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Nunito";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("./fonts/nunito-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Nunito";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./fonts/nunito-latin-700-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Nunito";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("./fonts/nunito-latin-800-normal.woff2") format("woff2");
+}
+
+/* LearnwithNitin brand kit: exact colours. Navy/gold/ivory/white; green & red only for right/wrong. */
 @theme {
-  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Baloo 2", Nunito, system-ui, sans-serif;
+  --font-sans: Nunito, system-ui, sans-serif;
+  --font-mono: Nunito, system-ui, sans-serif;
 
-  --color-navy-950: #001c55;
-  --color-navy-900: #002b7f;
-  --color-navy-800: #083c9e;
-  --color-navy-700: #134fb8;
-  --color-navy-100: #e6eefc;
-  --color-navy-50: #f2f6fe;
+  --color-navy-950: #071a57; /* darker navy */
+  --color-navy-900: #0b2a86; /* deep navy (primary) */
+  --color-navy-800: #15379a; /* hover tint of navy */
+  --color-navy-700: #2347ad;
+  --color-navy-100: #e6ecfb; /* soft blue tint */
+  --color-navy-50: #f2f5fd;
 
-  --color-gold-600: #c78300;
-  --color-gold-500: #f5a800;
-  --color-gold-400: #ffb800;
-  --color-gold-100: #fff4cc;
-  --color-gold-50: #fffbeb;
+  --color-gold-600: #7a5600; /* gold text on light grounds */
+  --color-gold-500: #e8a800; /* hover of golden yellow */
+  --color-gold-400: #fbb90b; /* golden yellow (accent) */
+  --color-gold-100: #fff1c2; /* soft gold tint */
+  --color-gold-50: #fff8e1;
+
+  /* Page ground, body ink and muted text */
+  --color-ivory: #fbf6ea;
+  --color-slate-50: #fbf6ea;
+  --color-slate-500: #5a6378;
+  --color-slate-600: #5a6378;
+  --color-slate-900: #14213d;
+
+  /* Amber highlight boxes use the brand gold family */
+  --color-amber-50: #fff8e1;
+  --color-amber-200: #f6dc8a;
+  --color-amber-700: #7a5600;
+  --color-amber-800: #634600;
+  --color-amber-900: #4d3600;
+
+  /* Right / wrong feedback */
+  --color-emerald-50: #e8f5ed;
+  --color-emerald-100: #d3ecdd;
+  --color-emerald-200: #a9d8bb;
+  --color-emerald-500: #1b7f47;
+  --color-emerald-600: #1b7f47;
+  --color-emerald-700: #1b7f47;
+  --color-emerald-800: #155f36;
+  --color-emerald-900: #10482a;
+  --color-emerald-950: #0b3320;
+  --color-rose-50: #fbeceb;
+  --color-rose-200: #f0bcb8;
+  --color-rose-400: #d4564d;
+  --color-rose-500: #b3261e;
+  --color-rose-600: #b3261e;
+  --color-rose-700: #b3261e;
+  --color-rose-900: #7d1a15;
+  --color-rose-950: #5c130f;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
     scroll-behavior: smooth;
   }
 
   h1, h2, h3, h4 {
     font-family: var(--font-display);
+    font-weight: 800;
     text-wrap: balance;
   }
 }
@@ -35,14 +115,14 @@
 .blueprint-surface {
   background-color: #ffffff;
   background-image:
-    linear-gradient(to right, rgba(0, 43, 127, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 43, 127, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(11, 42, 134, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 42, 134, 0.045) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
 .blueprint-dots {
   background-color: #f8fafc;
-  background-image: radial-gradient(rgba(0, 43, 127, 0.13) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(11, 42, 134, 0.13) 1px, transparent 1px);
   background-size: 20px 20px;
 }
 
@@ -73,3 +153,8 @@
   }
 }
 
+
+/* AI tutor buttons are hidden when the app runs without its AI server (e.g. on GitHub Pages) */
+.ai-offline .ai-only {
+  display: none !important;
+}

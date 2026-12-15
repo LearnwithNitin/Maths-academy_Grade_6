@@ -7,7 +7,6 @@ import {
   checkRateLimitAndBudget,
   getConfiguredGeminiModel,
   getGeminiClient,
-  getUsageSummary,
   isGeminiConfigured,
   recordUsageTokens,
   recordValidationOutcome,
@@ -24,15 +23,15 @@ const PORT = Number(process.env.PORT) || 3000;
 const isProd = process.env.NODE_ENV === 'production';
 
 const app = express();
-app.set('trust proxy', true);
+// Trust only the hosting proxy in front of the app (Cloud Run = 1 hop), so a visitor
+// cannot fake their IP with an X-Forwarded-For header to get around the AI limits.
+const trustProxyHops = Number(process.env.TRUST_PROXY_HOPS ?? '1');
+app.set('trust proxy', Number.isFinite(trustProxyHops) && trustProxyHops >= 0 ? trustProxyHops : 1);
 app.use(express.json({ limit: '64kb' }));
 
 function getClientIp(req: express.Request): string {
-  const forwarded = req.headers['x-forwarded-for'];
-  if (typeof forwarded === 'string' && forwarded.length > 0) {
-    return forwarded.split(',')[0].trim();
-  }
-  return req.ip || 'local';
+  // With 'trust proxy' set to a fixed hop count, req.ip is the address the trusted proxy saw.
+  return req.ip || req.socket.remoteAddress || 'local';
 }
 
 function formatGeminiError(err: unknown): { status: number; message: string } {
@@ -71,8 +70,8 @@ app.get('/api/ai/health', (_req, res) => {
   res.json({
     configured: isGeminiConfigured(),
     model: getConfiguredGeminiModel(),
-    usage: getUsageSummary(),
   });
+  // Usage numbers are logged on the server (see recordUsageTokens), not published to visitors.
 });
 
 // 2. Streaming Socratic AI Tutor (SSE)
@@ -113,7 +112,7 @@ app.post('/api/ai/tutor', async (req, res) => {
     : [];
 
   const contextLines = [
-    'You are Nitin AI Tutor for LearnwithNitin Maths Academy, guiding a Grade 6 student (age 10-14) studying the NCERT Ganita Prakash curriculum.',
+    'You are Nitin AI Tutor for Maths Academy by LearnwithNitin, guiding a Grade 6 student (age 10-14) studying the NCERT Ganita Prakash curriculum.',
     'PEDAGOGICAL RULES:',
     '1. Be warm, respectful, clear, and encouraging — never childish or condescending.',
     '2. Teach Socratically: guide the student one clear step at a time and ask a short checking question before giving away a final answer, unless they explicitly ask to verify a finished step.',
@@ -178,11 +177,12 @@ app.post('/api/ai/hint', async (req, res) => {
     return;
   }
 
-  const { questionPrompt, sectionTitle, hintLevel, studentAttempt } = req.body as {
+  const { questionPrompt, sectionTitle, hintLevel, studentAttempt, verifiedAnswer } = req.body as {
     questionPrompt?: string;
     sectionTitle?: string;
     hintLevel?: number;
     studentAttempt?: string;
+    verifiedAnswer?: string;
   };
 
   if (typeof questionPrompt !== 'string' || questionPrompt.trim().length < 5) {
@@ -197,9 +197,12 @@ app.post('/api/ai/hint', async (req, res) => {
     const model = getConfiguredGeminiModel();
 
     const prompt = [
-      `Section: ${String(sectionTitle ?? 'Chapter 1: Patterns in Mathematics').slice(0, 120)}`,
+      sectionTitle ? `Section: ${String(sectionTitle).slice(0, 120)}` : 'Section: Grade 6 Mathematics',
       `Question: ${questionPrompt.slice(0, 450)}`,
       studentAttempt ? `Student tried: ${String(studentAttempt).slice(0, 120)}` : '',
+      verifiedAnswer
+        ? `Verified correct answer (for your reference ONLY, so your hint leads towards it; NEVER state it or give it away): ${String(verifiedAnswer).slice(0, 160)}`
+        : '',
       level === 1
         ? 'Give a Level 1 gentle conceptual nudge (1-2 short sentences) that points out what pattern or rule to inspect. NEVER reveal the final answer.'
         : 'Give a Level 2 first-step setup (2 short sentences) showing how to start calculating without stating the final numeric result.',
@@ -250,7 +253,9 @@ app.post('/api/ai/hint', async (req, res) => {
 
 // 4. AI Extra Practice Generator with Two-Stage Independent Mathematical Validation Gate
 app.post('/api/ai/practice', async (req, res) => {
-  const gate = checkRateLimitAndBudget(getClientIp(req));
+  const requestedCountForCost = Math.min(3, Math.max(1, Number((req.body as { count?: number })?.count) || 2));
+  // One generation call plus one independent check per question
+  const gate = checkRateLimitAndBudget(getClientIp(req), 1 + requestedCountForCost);
   if (!gate.allowed) {
     res.status(429).json({ error: gate.reason });
     return;
@@ -358,7 +363,7 @@ app.post('/api/ai/practice', async (req, res) => {
       : [];
 
     // Run mandatory two-stage independent mathematical validation gate
-    const validation = await validateCandidateQuestions(normalizedCandidates);
+    const validation = await validateCandidateQuestions(normalizedCandidates, safeChapterId);
     recordValidationOutcome(validation.verified.length, validation.rejectedCount);
 
     res.json({
@@ -392,7 +397,7 @@ async function startServer() {
 
   app.listen(PORT, '0.0.0.0', () => {
     console.info(
-      `[LearnwithNitin Maths Academy] Server running on http://0.0.0.0:${PORT} | model=${getConfiguredGeminiModel()} | keyConfigured=${isGeminiConfigured()}`
+      `[Maths Academy by LearnwithNitin] Server running on http://0.0.0.0:${PORT} | model=${getConfiguredGeminiModel()} | keyConfigured=${isGeminiConfigured()}`
     );
   });
 }

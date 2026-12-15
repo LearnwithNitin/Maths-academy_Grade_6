@@ -28,11 +28,11 @@ function TallyBundleSvg({ count }: { count: number }) {
     <div className="flex flex-wrap items-center gap-2.5">
       {Array.from({ length: bundles }, (_, bIdx) => (
         <svg key={`b-${bIdx}`} width="32" height="22" viewBox="0 0 32 22" aria-hidden="true">
-          <line x1="4" y1="3" x2="4" y2="19" stroke="#002B7F" strokeWidth="2.2" strokeLinecap="round" />
-          <line x1="10" y1="3" x2="10" y2="19" stroke="#002B7F" strokeWidth="2.2" strokeLinecap="round" />
-          <line x1="16" y1="3" x2="16" y2="19" stroke="#002B7F" strokeWidth="2.2" strokeLinecap="round" />
-          <line x1="22" y1="3" x2="22" y2="19" stroke="#002B7F" strokeWidth="2.2" strokeLinecap="round" />
-          <line x1="1" y1="17" x2="26" y2="5" stroke="#FFB800" strokeWidth="2.4" strokeLinecap="round" />
+          <line x1="4" y1="3" x2="4" y2="19" stroke="#0b2a86" strokeWidth="2.2" strokeLinecap="round" />
+          <line x1="10" y1="3" x2="10" y2="19" stroke="#0b2a86" strokeWidth="2.2" strokeLinecap="round" />
+          <line x1="16" y1="3" x2="16" y2="19" stroke="#0b2a86" strokeWidth="2.2" strokeLinecap="round" />
+          <line x1="22" y1="3" x2="22" y2="19" stroke="#0b2a86" strokeWidth="2.2" strokeLinecap="round" />
+          <line x1="1" y1="17" x2="26" y2="5" stroke="#fbb90b" strokeWidth="2.4" strokeLinecap="round" />
         </svg>
       ))}
       {rem > 0 && (
@@ -44,7 +44,7 @@ function TallyBundleSvg({ count }: { count: number }) {
               y1="3"
               x2={4 + rIdx * 6}
               y2="19"
-              stroke="#002B7F"
+              stroke="#0b2a86"
               strokeWidth="2.2"
               strokeLinecap="round"
             />
@@ -125,7 +125,7 @@ export function Chapter4DataLab({
               `Student is exploring ${mode} with survey totals: ${items.map((i) => `${i.label}=${i.count}`).join(', ')} (Total=${totalCount}).`
             )
           }
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy-900 hover:text-navy-700 cursor-pointer self-start sm:self-auto"
+          className="ai-only inline-flex items-center gap-1.5 text-xs font-semibold text-navy-900 hover:text-navy-700 cursor-pointer self-start sm:self-auto"
         >
           <Sparkles className="w-3.5 h-3.5 text-gold-600" />
           <span>Ask AI Tutor About This Visual</span>
@@ -156,14 +156,14 @@ export function Chapter4DataLab({
                   role="img"
                   aria-label="Interactive Grade 6 Sports Survey bar graph"
                 >
-                  <line x1="48" y1="20" x2="48" y2="188" stroke="#002B7F" strokeWidth="1.8" />
-                  <line x1="48" y1="188" x2="400" y2="188" stroke="#002B7F" strokeWidth="1.8" />
+                  <line x1="48" y1="20" x2="48" y2="188" stroke="#0b2a86" strokeWidth="1.8" />
+                  <line x1="48" y1="188" x2="400" y2="188" stroke="#0b2a86" strokeWidth="1.8" />
 
                   {ticks.map((val) => {
                     const y = 188 - (val / axisMax) * 160;
                     return (
                       <g key={val}>
-                        <line x1="44" y1={y} x2="400" y2={y} stroke="rgba(0,43,127,0.12)" strokeDasharray="3 3" />
+                        <line x1="44" y1={y} x2="400" y2={y} stroke="rgba(11,42,134,0.12)" strokeDasharray="3 3" />
                         <text x="38" y={y + 4} textAnchor="end" className="fill-slate-500 font-mono text-[11px]">
                           {val}
                         </text>
@@ -186,7 +186,7 @@ export function Chapter4DataLab({
                           width={barW}
                           height={h}
                           rx="5"
-                          fill={isMax ? '#FFB800' : '#002B7F'}
+                          fill={isMax ? '#fbb90b' : '#0b2a86'}
                         />
                         <text
                           x={x + barW / 2}

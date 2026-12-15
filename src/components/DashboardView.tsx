@@ -131,15 +131,15 @@ export function DashboardView({
                 <div className="flex items-center gap-3">
                   <img
                     src={BRAND_LOGO_URL}
-                    alt="Learn with Nitin — Learn, Create, Grow"
-                    className="w-12 h-12 rounded-full object-cover bg-white ring-1 ring-navy-900/15 shadow-xs shrink-0"
+                    alt="LearnwithNitin logo"
+                    className="w-14 h-14 rounded-full object-cover bg-white shadow-[0_0_0_3px_#fbb90b] shrink-0"
                   />
                   <div>
                     <p className="text-xs font-semibold tracking-wide text-navy-900">
-                      Learn with Nitin Maths Academy
+                      Maths Academy by LearnwithNitin
                     </p>
                     <p className="text-xs text-slate-500">
-                      Learn · Create · Grow · NCERT Grade 6 (Ganita Prakash)
+                      Learn • Create • Grow · NCERT Grade 6 (Ganita Prakash)
                     </p>
                   </div>
                 </div>
@@ -149,7 +149,7 @@ export function DashboardView({
                 <p className="text-base text-slate-600 leading-relaxed max-w-2xl">
                   Explore original Grade 6 concept lessons, test ideas inside hands-on
                   geometric labs, and check your mastery with independently verified
-                  problems and step-by-step Socratic guidance.
+                  problems and clear step-by-step solutions.
                 </p>
               </div>
 
@@ -177,7 +177,7 @@ export function DashboardView({
                 <button
                   type="button"
                   onClick={onOpenTutor}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-slate-700 hover:text-navy-900 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className="ai-only inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-slate-700 hover:text-navy-900 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <Sparkles className="w-4 h-4 text-gold-600" />
                   <span>Ask AI Tutor</span>
@@ -207,22 +207,22 @@ export function DashboardView({
                         cx="120"
                         cy="80"
                         r="56"
-                        stroke="#002B7F"
+                        stroke="#0b2a86"
                         strokeWidth="1.5"
                         fill="none"
                       />
                       <polygon
                         points="120,24 168,108 72,108"
-                        stroke="#FFB800"
+                        stroke="#fbb90b"
                         strokeWidth="2"
-                        fill="rgba(255,184,0,0.08)"
+                        fill="rgba(251,185,11,0.08)"
                       />
                       <rect
                         x="80"
                         y="40"
                         width="80"
                         height="80"
-                        stroke="#002B7F"
+                        stroke="#0b2a86"
                         strokeWidth="1"
                         strokeDasharray="4 4"
                         fill="none"

@@ -95,7 +95,7 @@ export function Chapter10IntegersLab({
                   : `Jumping on the integer number line: (${fmtSigned(startInt)}) + (${fmtSigned(jumpInt)}) = ${fmtSigned(endInt)}.`
             )
           }
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy-900 hover:underline cursor-pointer"
+          className="ai-only inline-flex items-center gap-1.5 text-xs font-semibold text-navy-900 hover:underline cursor-pointer"
         >
           <Sparkles className="w-3.5 h-3.5 text-gold-600" />
           <span>Ask AI Tutor About This Lab</span>
@@ -316,7 +316,7 @@ export function Chapter10IntegersLab({
 
           <div className="blueprint-dots border border-slate-200 rounded-xl p-5 overflow-x-auto">
             <svg viewBox="0 0 640 110" className="w-full min-w-[500px] h-auto">
-              <line x1="24" y1="68" x2="616" y2="68" stroke="#002B7F" strokeWidth="2.5" />
+              <line x1="24" y1="68" x2="616" y2="68" stroke="#0b2a86" strokeWidth="2.5" />
               {(() => {
                 const toX = (n: number) => 320 + n * 28;
                 const x1 = toX(startInt);
@@ -328,7 +328,7 @@ export function Chapter10IntegersLab({
                       <path
                         d={`M ${x1} 62 Q ${midX} 16 ${x2} 62`}
                         fill="none"
-                        stroke="#FFB800"
+                        stroke="#fbb90b"
                         strokeWidth="3"
                       />
                     )}
@@ -345,12 +345,12 @@ export function Chapter10IntegersLab({
                             y1={isZero ? 56 : 62}
                             x2={x}
                             y2={isZero ? 80 : 74}
-                            stroke={isZero ? '#C78300' : '#002B7F'}
+                            stroke={isZero ? '#7a5600' : '#0b2a86'}
                             strokeWidth={isZero ? 2.5 : 1.5}
                           />
-                          {isStart && <circle cx={x} cy="68" r="6" fill="#002B7F" />}
+                          {isStart && <circle cx={x} cy="68" r="6" fill="#0b2a86" />}
                           {isEnd && (
-                            <circle cx={x} cy="68" r="7.5" fill="#FFB800" stroke="#002B7F" strokeWidth="2" />
+                            <circle cx={x} cy="68" r="7.5" fill="#fbb90b" stroke="#0b2a86" strokeWidth="2" />
                           )}
                           <text
                             x={x}

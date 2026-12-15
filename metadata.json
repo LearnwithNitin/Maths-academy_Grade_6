@@ -1,6 +1,6 @@
 {
-  "name": "LearnwithNitin Maths Academy",
-  "description": "Interactive NCERT Grade 6 (Ganita Prakash) mathematics academy featuring original concept lessons, hands-on visual maths labs, verified assessments, and a Socratic AI tutor.",
+  "name": "Maths Academy by LearnwithNitin",
+  "description": "Interactive NCERT Grade 6 (Ganita Prakash) mathematics academy featuring original concept lessons, hands-on visual maths labs, verified quizzes, and an optional AI tutor.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

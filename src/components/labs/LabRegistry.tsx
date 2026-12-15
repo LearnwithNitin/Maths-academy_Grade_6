@@ -1,3 +1,4 @@
+import { useCallback, useRef, type ReactNode } from 'react';
 import { Chapter1PatternsLab } from './Chapter1PatternsLab';
 import { Chapter2AnglesLab } from './Chapter2AnglesLab';
 import { Chapter3NumberPlayLab } from './Chapter3NumberPlayLab';
@@ -21,9 +22,46 @@ interface LabRegistryProps {
  */
 export function LabRegistry({
   labId,
-  onModeExplored,
+  onModeExplored: onModeActuallyExplored,
   onAskTutorWithContext,
 }: LabRegistryProps) {
+  // Labs report which mode is on screen. A mode only counts as "explored" (for mastery)
+  // once the student interacts with it after it appears, not just by opening the tab.
+  const currentModeRef = useRef<string | null>(null);
+  const modeShownAtRef = useRef<number>(0);
+  const reportRef = useRef(onModeActuallyExplored);
+  reportRef.current = onModeActuallyExplored;
+
+  const onModeExplored = useCallback((mode: string) => {
+    if (currentModeRef.current !== mode) {
+      currentModeRef.current = mode;
+      modeShownAtRef.current = performance.now();
+    }
+  }, []);
+
+  const handleInteraction = useCallback(() => {
+    const interactedAt = performance.now();
+    // Wait for any mode switch caused by this same click to render first
+    window.setTimeout(() => {
+      const mode = currentModeRef.current;
+      if (mode && interactedAt > modeShownAtRef.current) {
+        reportRef.current(mode);
+      }
+    }, 60);
+  }, []);
+
+  return (
+    <div onPointerUp={handleInteraction} onKeyUp={handleInteraction} onChange={handleInteraction}>
+      {renderLab(labId, onModeExplored, onAskTutorWithContext)}
+    </div>
+  );
+}
+
+function renderLab(
+  labId: string,
+  onModeExplored: (mode: string) => void,
+  onAskTutorWithContext: (sectionTitle: string, promptContext: string) => void
+): ReactNode {
   switch (labId) {
     case 'ch-01-patterns-lab':
       return (

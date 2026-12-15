@@ -435,7 +435,7 @@ export function formatParentReportPlainText(
       : '- No weak quiz topics flagged yet.';
 
   return [
-    'Learn with Nitin Maths Academy — NCERT Grade 6 Progress Report',
+    'Maths Academy by LearnwithNitin — NCERT Grade 6 Progress Report',
     `Date: ${dateStr}`,
     nameLine.trim(),
     '',

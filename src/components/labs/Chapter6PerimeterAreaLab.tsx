@@ -131,7 +131,7 @@ export function Chapter6PerimeterAreaLab({
                   : `Exploring right-angled triangle halving inside a ${triBase} × ${triHeight} rectangle (Triangle area = ${(triBase * triHeight) / 2}).`
             )
           }
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy-900 hover:underline cursor-pointer"
+          className="ai-only inline-flex items-center gap-1.5 text-xs font-semibold text-navy-900 hover:underline cursor-pointer"
         >
           <Sparkles className="w-3.5 h-3.5 text-gold-600" />
           <span>Ask AI Tutor About This Lab</span>
@@ -262,8 +262,8 @@ export function Chapter6PerimeterAreaLab({
                       y={oy}
                       width={w}
                       height={h}
-                      fill="rgba(0,43,127,0.08)"
-                      stroke="#002B7F"
+                      fill="rgba(11,42,134,0.08)"
+                      stroke="#0b2a86"
                       strokeWidth="3"
                     />
                     {Array.from({ length: rectL - 1 }, (_, i) => (
@@ -273,7 +273,7 @@ export function Chapter6PerimeterAreaLab({
                         y1={oy}
                         x2={ox + (i + 1) * cell}
                         y2={oy + h}
-                        stroke="rgba(0,43,127,0.22)"
+                        stroke="rgba(11,42,134,0.22)"
                         strokeWidth="1"
                       />
                     ))}
@@ -284,7 +284,7 @@ export function Chapter6PerimeterAreaLab({
                         y1={oy + (i + 1) * cell}
                         x2={ox + w}
                         y2={oy + (i + 1) * cell}
-                        stroke="rgba(0,43,127,0.22)"
+                        stroke="rgba(11,42,134,0.22)"
                         strokeWidth="1"
                       />
                     ))}
@@ -388,15 +388,15 @@ export function Chapter6PerimeterAreaLab({
                       y={oy}
                       width={w}
                       height={h}
-                      fill="rgba(0,43,127,0.05)"
-                      stroke="#002B7F"
+                      fill="rgba(11,42,134,0.05)"
+                      stroke="#0b2a86"
                       strokeWidth="1.5"
                       strokeDasharray="5 4"
                     />
                     <polygon
                       points={`${ox},${oy + h} ${ox + w},${oy + h} ${ox + w},${oy}`}
-                      fill="rgba(255,184,0,0.35)"
-                      stroke="#002B7F"
+                      fill="rgba(251,185,11,0.35)"
+                      stroke="#0b2a86"
                       strokeWidth="2.5"
                     />
                     <rect
@@ -405,7 +405,7 @@ export function Chapter6PerimeterAreaLab({
                       width={14}
                       height={14}
                       fill="none"
-                      stroke="#002B7F"
+                      stroke="#0b2a86"
                       strokeWidth="1.5"
                     />
                     <text

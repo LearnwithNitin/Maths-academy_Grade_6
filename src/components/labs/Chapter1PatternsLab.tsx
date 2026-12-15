@@ -301,7 +301,7 @@ export function Chapter1PatternsLab({
                   : `Student is exploring growing shape sequence "${shapeKind}" at stage n = ${shapeStage}.`;
             onAskTutorWithContext('Chapter 1 Interactive Maths Lab', context);
           }}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy-900 hover:text-navy-700 cursor-pointer self-start sm:self-auto"
+          className="ai-only inline-flex items-center gap-1.5 text-xs font-semibold text-navy-900 hover:text-navy-700 cursor-pointer self-start sm:self-auto"
         >
           <Sparkles className="w-3.5 h-3.5 text-gold-600" />
           <span>Ask AI Tutor About This Visual</span>
@@ -355,7 +355,7 @@ export function Chapter1PatternsLab({
                           width={barW}
                           height={barH}
                           rx="6"
-                          fill={isLast ? '#FFB800' : '#002B7F'}
+                          fill={isLast ? '#fbb90b' : '#0b2a86'}
                         />
                         <text
                           x={x + barW / 2}
@@ -390,8 +390,8 @@ export function Chapter1PatternsLab({
                       cx={dot.x}
                       cy={dot.y}
                       r={clampedSeqN >= 7 ? 7 : 9}
-                      fill={dot.highlight ? '#FFB800' : '#002B7F'}
-                      stroke={dot.highlight ? '#002B7F' : 'none'}
+                      fill={dot.highlight ? '#fbb90b' : '#0b2a86'}
+                      stroke={dot.highlight ? '#0b2a86' : 'none'}
                       strokeWidth={dot.highlight ? 1.5 : 0}
                     />
                   ))}
@@ -600,8 +600,8 @@ export function Chapter1PatternsLab({
                           cx={x}
                           cy={y}
                           r={proofN >= 6 ? 12 : 15}
-                          fill={isGold ? '#FFB800' : '#002B7F'}
-                          stroke={isGold ? '#002B7F' : 'none'}
+                          fill={isGold ? '#fbb90b' : '#0b2a86'}
+                          stroke={isGold ? '#0b2a86' : 'none'}
                           strokeWidth={isGold ? 1.5 : 0}
                         />
                       </g>
@@ -747,7 +747,7 @@ export function Chapter1PatternsLab({
                   <polygon
                     points={renderPolygonPoints(shapeStage + 2, 160, 120, 86)}
                     fill="rgba(15, 41, 74, 0.08)"
-                    stroke="#002B7F"
+                    stroke="#0b2a86"
                     strokeWidth="3"
                     strokeLinejoin="round"
                   />
@@ -755,7 +755,7 @@ export function Chapter1PatternsLab({
                     const angle = -Math.PI / 2 + (i * 2 * Math.PI) / (shapeStage + 2);
                     const vx = 160 + 86 * Math.cos(angle);
                     const vy = 120 + 86 * Math.sin(angle);
-                    return <circle key={i} cx={vx} cy={vy} r="5" fill="#FFB800" stroke="#002B7F" strokeWidth="1.5" />;
+                    return <circle key={i} cx={vx} cy={vy} r="5" fill="#fbb90b" stroke="#0b2a86" strokeWidth="1.5" />;
                   })}
                 </svg>
               )}
@@ -789,7 +789,7 @@ export function Chapter1PatternsLab({
                             key={`up-${r}-${c}`}
                             points={`${xMid},${yTop} ${xRight},${yBot} ${xLeft},${yBot}`}
                             fill={isBottom ? 'rgba(234,179,8,0.35)' : 'rgba(15,41,74,0.12)'}
-                            stroke="#002B7F"
+                            stroke="#0b2a86"
                             strokeWidth="1.75"
                           />
                         );
@@ -805,7 +805,7 @@ export function Chapter1PatternsLab({
                             key={`dn-${r}-${c}`}
                             points={`${xLeft},${yTop} ${xRight},${yTop} ${xMid},${yBot}`}
                             fill={isBottom ? 'rgba(234,179,8,0.18)' : 'rgba(15,41,74,0.04)'}
-                            stroke="#002B7F"
+                            stroke="#0b2a86"
                             strokeWidth="1.75"
                           />
                         );
@@ -838,14 +838,14 @@ export function Chapter1PatternsLab({
                           y1={yTop}
                           x2={startX}
                           y2={yBot}
-                          stroke="#002B7F"
+                          stroke="#0b2a86"
                           strokeWidth="5"
                           strokeLinecap="round"
                         />
                         {Array.from({ length: shapeStage }, (_, i) => {
                           const x0 = startX + i * size;
                           const x1 = x0 + size;
-                          const strokeColor = i === shapeStage - 1 ? '#FFB800' : '#083C9E';
+                          const strokeColor = i === shapeStage - 1 ? '#fbb90b' : '#15379a';
                           return (
                             <g key={i}>
                               <line x1={x0} y1={yTop} x2={x1} y2={yTop} stroke={strokeColor} strokeWidth="5" strokeLinecap="round" />

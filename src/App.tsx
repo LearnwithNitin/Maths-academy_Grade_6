@@ -17,7 +17,7 @@ import {
   type AcademyProgressState,
   type QuizAttemptRecord,
 } from './storage/progressStorage';
-import { BRAND_LOGO_URL } from './utils/assetPaths';
+import { BRAND_LOGO_URL, FACEBOOK_PAGE_URL, FACEBOOK_QR_URL } from './utils/assetPaths';
 
 interface ParsedHashRoute {
   route: AcademyRoute;
@@ -78,7 +78,7 @@ export default function App() {
   const [previewChapter, setPreviewChapter] = useState<ChapterSummary | null>(null);
 
   // Detect whether the Express Gemini AI server is reachable (gracefully degrades on static/GitHub Pages hosting)
-  const [aiAvailable, setAiAvailable] = useState<boolean>(true);
+  const [aiAvailable, setAiAvailable] = useState<boolean>(false);
 
   const activeChapter = getFullChapterContent(activeChapterId) ?? fullChapters[0];
   const activeChapterTitle = `Chapter ${String(activeChapter.summary.chapterNumber).padStart(2, '0')}: ${activeChapter.summary.title}`;
@@ -118,6 +118,11 @@ export default function App() {
       cancelled = true;
     };
   }, []);
+
+  // Hide every "Ask AI Tutor" button (tagged .ai-only) while no live AI server is reachable
+  useEffect(() => {
+    document.documentElement.classList.toggle('ai-offline', !aiAvailable);
+  }, [aiAvailable]);
 
   // Listen for browser back/forward or manual hash edits
   useEffect(() => {
@@ -317,6 +322,7 @@ export default function App() {
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
       <TopNav
         activeRoute={route}
+        showTutor={aiAvailable}
         onNavigate={handleNavigate}
         onOpenTutor={() => {
           setTutorContext({
@@ -384,23 +390,66 @@ export default function App() {
         )}
       </main>
 
-      {/* Clean Minimal Footer */}
-      <footer className="no-print mt-12 border-t border-slate-200 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-          <div className="flex items-center gap-2.5">
+      {/* About Nitin (brand-kit approved wording) on the home page */}
+      {route === 'dashboard' && (
+        <section className="no-print max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12" aria-labelledby="about-nitin">
+          <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center sm:items-start gap-5 sm:gap-7">
             <img
               src={BRAND_LOGO_URL}
-              alt="Learn with Nitin"
-              className="w-7 h-7 rounded-full object-cover bg-white ring-1 ring-slate-200 shrink-0"
+              alt="LearnwithNitin logo"
+              className="w-24 h-24 rounded-full object-cover bg-white shadow-[0_0_0_3px_#fbb90b] shrink-0"
             />
-            <p>
-              <span className="font-display font-semibold text-navy-900">
-                Learn with Nitin Maths Academy
-              </span>{' '}
-              · Learn · Create · Grow · NCERT Grade 6 (Ganita Prakash)
-            </p>
+            <div className="space-y-2 text-center sm:text-left">
+              <h2 id="about-nitin" className="font-display text-2xl text-navy-900">
+                Hi, I&rsquo;m Nitin!
+              </h2>
+              <p className="text-slate-900 leading-relaxed max-w-3xl">
+                I believe every child can be smarter, not by memorising more, but by{' '}
+                <strong>thinking for themselves</strong>. LearnwithNitin is where kids build the
+                skills that matter for life:{' '}
+                <strong>independent thinking, critical thinking, self-awareness and confidence</strong>.
+              </p>
+              <p className="font-display font-bold text-gold-600">Learn • Create • Grow</p>
+            </div>
           </div>
-          <p>Guest mode · Progress saved locally on this device</p>
+        </section>
+      )}
+
+      {/* Standard LearnwithNitin footer */}
+      <footer className="no-print mt-12 bg-navy-900 border-t-4 border-gold-400 text-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row md:items-center justify-between gap-8">
+          <div className="flex items-center gap-4">
+            <img
+              src={BRAND_LOGO_URL}
+              alt="LearnwithNitin logo"
+              className="w-14 h-14 rounded-full object-cover bg-white shadow-[0_0_0_3px_#fbb90b] shrink-0"
+            />
+            <div className="space-y-1">
+              <p className="font-display text-lg font-bold leading-tight">
+                Maths Academy · Powered by LearnwithNitin
+              </p>
+              <p className="font-bold text-gold-400 text-sm">Learn • Create • Grow</p>
+              <p className="text-xs text-white/80 max-w-md leading-relaxed">
+                No sign-up. No ads. No data collected. Progress is saved only on this device.
+                {aiAvailable && ' Questions typed into the AI Tutor are sent to Google Gemini to write replies.'}
+              </p>
+              <p className="text-xs text-white/70">© {new Date().getFullYear()} LearnwithNitin</p>
+            </div>
+          </div>
+          <a
+            href={FACEBOOK_PAGE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-4 bg-white text-slate-900 rounded-2xl p-3 pr-5 border-2 border-gold-400 self-start md:self-auto hover:shadow-lg transition-shadow"
+          >
+            <span className="bg-white p-2 shrink-0">
+              <img src={FACEBOOK_QR_URL} alt="QR code for the LearnwithNitin Facebook page" className="w-[110px] h-[110px] block" />
+            </span>
+            <span className="space-y-1">
+              <span className="block font-bold text-sm text-navy-900">Scan to follow LearnwithNitin on Facebook</span>
+              <span className="block text-sm font-semibold text-gold-600">facebook.com/LearnwithNJ</span>
+            </span>
+          </a>
         </div>
       </footer>
 
